@@ -1,0 +1,314 @@
+<Window x:Class="KaoyanGuardian.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="考研专注管家" Height="820" Width="1240" MinHeight="720" MinWidth="1040"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Icon="Assets\AppIcon.ico"
+        TextElement.Foreground="{StaticResource TextMainBrush}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{StaticResource AppBackgroundBrush}"
+        FontFamily="{StaticResource AppFontFamily}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <materialDesign:ColorZone Mode="PrimaryMid" Padding="20" Panel.ZIndex="1">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <materialDesign:PackIcon Kind="SchoolOutline" Width="32" Height="32" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="White" />
+                    <StackPanel>
+                        <TextBlock Text="考研专注管家" FontSize="22" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock x:Name="StatusText" Text="本地监督服务准备中" FontSize="12" Opacity="0.9" Margin="0,2,0,0" Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </materialDesign:ColorZone>
+
+        <TabControl Grid.Row="1" Background="{StaticResource AppBackgroundBrush}" Foreground="{StaticResource TextMainBrush}">
+            <TabItem Header="专注控制台">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="6*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="1.2*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.25*" />
+                                <ColumnDefinition Width="1.25*" />
+                                <ColumnDefinition Width="1.15*" />
+                            </Grid.ColumnDefinitions>
+                            <materialDesign:Card Margin="8" Padding="12" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                                <StackPanel>
+                                    <TextBlock Text="学习时长" Style="{StaticResource MaterialDesignSubtitle1TextBlock}" HorizontalAlignment="Center" />
+                                    <Canvas x:Name="SubjectPieCanvas" Width="300" Height="210" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </materialDesign:Card>
+                            <materialDesign:Card Grid.Column="1" Margin="8" Padding="12" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                                <StackPanel>
+                                    <TextBlock Text="分心占比" Style="{StaticResource MaterialDesignSubtitle1TextBlock}" HorizontalAlignment="Center" />
+                                    <Canvas x:Name="DistractionPieCanvas" Width="300" Height="210" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </materialDesign:Card>
+                            <materialDesign:Card Grid.Column="2" Margin="8" Padding="12" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="网站/软件使用排行" Style="{StaticResource MaterialDesignSubtitle1TextBlock}" Margin="0,0,0,8" />
+                                    <ListBox x:Name="SoftwareUsageList"
+                                             Grid.Row="1"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Foreground="{StaticResource TextMainBrush}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ScrollViewer.CanContentScroll="False">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" TextWrapping="NoWrap" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </materialDesign:Card>
+                        </Grid>
+
+                        <materialDesign:Card Grid.Row="1" Margin="8" Padding="16" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <DockPanel Margin="0,0,0,12" LastChildFill="False">
+                                    <TextBlock Text="今日时间轴" Style="{StaticResource MaterialDesignHeadline6TextBlock}" />
+                                    <Button DockPanel.Dock="Right" Content="刷新" Click="RefreshButton_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Width="56" Height="28" Padding="6,0" FontSize="12" />
+                                </DockPanel>
+                                <ListBox x:Name="TimelineList" Grid.Row="1" BorderThickness="0" Background="Transparent" Foreground="{StaticResource TextMainBrush}" />
+                            </Grid>
+                        </materialDesign:Card>
+                    </Grid>
+
+                    <materialDesign:Card Grid.Column="1" Margin="8" Padding="24" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <StackPanel>
+                            <TextBlock Text="当前专注" Style="{StaticResource MaterialDesignHeadline6TextBlock}" HorizontalAlignment="Center" Margin="0,0,0,16" />
+                            <TextBlock x:Name="TimerText" Text="25:00" FontSize="86" FontWeight="Light" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="{DynamicResource PrimaryHueMidBrush}" />
+                            <Grid Margin="0,24,0,32">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="FocusGoalBox" Grid.Row="0" Grid.ColumnSpan="2" materialDesign:HintAssist.Hint="本次目标" Margin="0,0,0,16" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="考研核心科目学习" />
+                                <ComboBox x:Name="FocusSubjectBox" Grid.Row="1" Grid.Column="0" materialDesign:HintAssist.Hint="科目" Margin="0,0,8,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}" IsEditable="True" Text="计算机组成原理">
+                                    <ComboBox.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="重命名当前科目" Click="RenameCurrentSubjectMenuItem_Click" />
+                                            <MenuItem Header="删除当前科目" Click="DeleteCurrentSubjectMenuItem_Click" />
+                                        </ContextMenu>
+                                    </ComboBox.ContextMenu>
+                                </ComboBox>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0">
+                                    <ComboBox x:Name="FocusModeBox" materialDesign:HintAssist.Hint="模式" Width="96" Margin="0,0,8,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                                        <ComboBoxItem Content="倒计时" IsSelected="True" />
+                                        <ComboBoxItem Content="正向计时" />
+                                    </ComboBox>
+                                    <TextBox x:Name="FocusMinutesBox" materialDesign:HintAssist.Hint="分钟" Width="76" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="25" />
+                                </StackPanel>
+                            </Grid>
+                            <UniformGrid Columns="2" Rows="1">
+                                <Button x:Name="StartFocusButton" Content="开始专注" Click="StartFocusButton_Click" Height="48" Margin="0,0,8,0" FontSize="16" />
+                                <Button x:Name="StopFocusButton" Content="结束专注" Click="StopFocusButton_Click" Height="48" Margin="8,0,0,0" FontSize="16" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="{DynamicResource SecondaryHueMidBrush}" BorderBrush="{DynamicResource SecondaryHueMidBrush}" />
+                            </UniformGrid>
+                            <Separator Margin="0,32,0,16" />
+                            <TextBlock x:Name="DailySummaryText" TextWrapping="Wrap" Opacity="0.85" FontSize="13" LineHeight="22" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="任务">
+                <Grid Margin="16">
+                    <materialDesign:Card Margin="8" Padding="16" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="任务清单" Style="{StaticResource MaterialDesignHeadline6TextBlock}" Margin="0,0,0,16" />
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="TodoPanel" />
+                            </ScrollViewer>
+                            <DockPanel Grid.Row="2" Margin="0,16,0,0">
+                                <TextBox x:Name="NewTaskBox" materialDesign:HintAssist.Hint="输入任务后按 Enter 创建" Margin="0,0,12,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" KeyDown="NewTaskBox_KeyDown" />
+                                <Button DockPanel.Dock="Right" Content="添加" Click="AddTaskButton_Click" Width="72" Style="{StaticResource MaterialDesignOutlinedButton}" />
+                            </DockPanel>
+                        </Grid>
+                    </materialDesign:Card>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="封锁规则">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <materialDesign:Card Margin="8" Padding="8" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <DataGrid x:Name="RulesGrid" AutoGenerateColumns="False" IsReadOnly="False" RowEditEnding="RulesGrid_RowEditEnding" CellEditEnding="RulesGrid_CellEditEnding" materialDesign:DataGridAssist.CellPadding="12,8" Foreground="{StaticResource TextMainBrush}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="动作" Binding="{Binding Action}" Width="80" />
+                                <DataGridTextColumn Header="对象" Binding="{Binding TargetKind}" Width="90" />
+                                <DataGridTextColumn Header="匹配方式" Binding="{Binding PatternKind}" Width="100" />
+                                <DataGridTextColumn Header="规则" Binding="{Binding Pattern}" Width="*" />
+                                <DataGridTextColumn Header="分类" Binding="{Binding Category}" Width="100" />
+                                <DataGridTextColumn Header="时段" Binding="{Binding ScheduleScope}" Width="100" />
+                                <DataGridTextColumn Header="优先级" Binding="{Binding Priority}" Width="70" />
+                                <DataGridCheckBoxColumn Header="启用" Binding="{Binding Enabled}" Width="60" />
+                                <DataGridTextColumn Header="备注" Binding="{Binding Note}" Width="150" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </materialDesign:Card>
+                    <materialDesign:Card Grid.Row="1" Margin="8,16,8,8" Padding="16" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <StackPanel>
+                            <TextBlock Text="添加新规则" Style="{StaticResource MaterialDesignSubtitle2TextBlock}" Margin="0,0,0,16" />
+                            <WrapPanel Margin="-8">
+                                <ComboBox x:Name="RuleActionBox" materialDesign:HintAssist.Hint="动作" Width="100" Margin="8" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                                    <ComboBoxItem Content="Block" IsSelected="True" />
+                                    <ComboBoxItem Content="Allow" />
+                                </ComboBox>
+                                <ComboBox x:Name="RuleTargetKindBox" materialDesign:HintAssist.Hint="对象类型" Width="120" Margin="8" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                                    <ComboBoxItem Content="Website" IsSelected="True" />
+                                    <ComboBoxItem Content="Process" />
+                                    <ComboBoxItem Content="Category" />
+                                </ComboBox>
+                                <ComboBox x:Name="RulePatternKindBox" materialDesign:HintAssist.Hint="匹配方式" Width="120" Margin="8" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                                    <ComboBoxItem Content="Domain" IsSelected="True" />
+                                    <ComboBoxItem Content="UrlWildcard" />
+                                    <ComboBoxItem Content="UrlPrefix" />
+                                    <ComboBoxItem Content="ProcessName" />
+                                    <ComboBoxItem Content="Category" />
+                                </ComboBox>
+                                <ComboBox x:Name="RuleScopeBox" materialDesign:HintAssist.Hint="生效时段" Width="120" Margin="8" Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                                    <ComboBoxItem Content="FocusOnly" IsSelected="True" />
+                                    <ComboBoxItem Content="AllDay" />
+                                </ComboBox>
+                                <TextBox x:Name="RulePatternBox" materialDesign:HintAssist.Hint="规则内容" Width="280" Margin="8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="example.com 或 https://example.com/*" />
+                                <TextBox x:Name="RuleCategoryBox" materialDesign:HintAssist.Hint="分类" Width="100" Margin="8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="视频娱乐" />
+                                <TextBox x:Name="RulePriorityBox" materialDesign:HintAssist.Hint="优先级" Width="80" Margin="8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="30" />
+                                <TextBox x:Name="RuleNoteBox" materialDesign:HintAssist.Hint="备注" Width="150" Margin="8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="备注" />
+                                <Button Content="添加规则" Click="AddRuleButton_Click" Margin="8" VerticalAlignment="Bottom" />
+                                <Button Content="应用 Hosts 兜底" Click="ApplyHostsButton_Click" Margin="8" VerticalAlignment="Bottom" Style="{StaticResource MaterialDesignOutlinedButton}" />
+                                <Button Content="清除 Hosts" Click="ClearHostsButton_Click" Margin="8" VerticalAlignment="Bottom" Style="{StaticResource MaterialDesignFlatButton}" Foreground="{DynamicResource SecondaryHueMidBrush}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="日历打卡">
+                <Grid Margin="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="380" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <materialDesign:Card Margin="8" Padding="24" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <StackPanel>
+                            <Calendar x:Name="StudyCalendar" HorizontalAlignment="Center" Margin="0,0,0,24" />
+                            <UniformGrid Columns="3" Margin="0,0,0,16">
+                                <Button Content="起床" Click="WakeButton_Click" Margin="4" />
+                                <Button Content="到达工位" Click="WorkstationButton_Click" Margin="4" />
+                                <Button Content="睡觉" Click="SleepButton_Click" Margin="4" />
+                            </UniformGrid>
+                            <TextBox x:Name="WakeTimeBox" materialDesign:HintAssist.Hint="起床时间 (HH:mm)" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="06:30" />
+                            <TextBox x:Name="WorkstationTimeBox" materialDesign:HintAssist.Hint="到达工位 (HH:mm)" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="08:00" />
+                            <TextBox x:Name="ShutdownTimeBox" materialDesign:HintAssist.Hint="睡觉时间 (HH:mm)" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="23:30" />
+                            <TextBox x:Name="CheckInNoteBox" materialDesign:HintAssist.Hint="今日备注" Margin="0,8,0,24" AcceptsReturn="True" Height="80" TextWrapping="Wrap" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
+                            <Button Content="保存打卡" Click="SaveCheckInButton_Click" />
+                        </StackPanel>
+                    </materialDesign:Card>
+                    <materialDesign:Card Grid.Column="1" Margin="8" Padding="8" UniformCornerRadius="8" Background="{StaticResource PanelBrush}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <WrapPanel x:Name="CheckInHeatMapPanel" Margin="8" />
+                            <DataGrid x:Name="CheckInsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="False" RowEditEnding="CheckInsGrid_RowEditEnding" CellEditEnding="CheckInsGrid_CellEditEnding" materialDesign:DataGridAssist.CellPadding="12,8" Foreground="{StaticResource TextMainBrush}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="日期" Binding="{Binding DateText}" Width="120" />
+                                    <DataGridTextColumn Header="起床" Binding="{Binding WakeTimeText}" Width="100" />
+                                    <DataGridTextColumn Header="工位" Binding="{Binding WorkstationTimeText}" Width="100" />
+                                    <DataGridTextColumn Header="睡觉" Binding="{Binding ShutdownTimeText}" Width="100" />
+                                    <DataGridTextColumn Header="备注" Binding="{Binding Note}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </materialDesign:Card>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="AI复盘">
+                <Grid Margin="24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Button x:Name="GenerateReviewButton" Content="生成今日 AI 复盘" Click="GenerateReviewButton_Click" HorizontalAlignment="Left" Margin="0,0,0,16" Padding="24,8" />
+                    <materialDesign:Card Grid.Row="1" UniformCornerRadius="8" Padding="16" Background="{StaticResource PanelBrush}">
+                        <TextBox x:Name="AiReviewBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" materialDesign:HintAssist.Hint="AI 复盘内容会显示在这里..." Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
+                    </materialDesign:Card>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="设置">
+                <ScrollViewer>
+                    <StackPanel Margin="24">
+                        <materialDesign:Card Padding="24" UniformCornerRadius="8" MaxWidth="640" HorizontalAlignment="Left" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Text="核心设置" Style="{StaticResource MaterialDesignHeadline6TextBlock}" Margin="0,0,0,24" />
+                                <PasswordBox x:Name="ApiKeyBox" materialDesign:HintAssist.Hint="OpenAI API Key" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+                                <TextBox x:Name="ModelBox" materialDesign:HintAssist.Hint="AI 模型" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="gpt-4.1-mini" />
+                                <TextBox x:Name="TimelineMinVisibleBox" materialDesign:HintAssist.Hint="时间轴隐藏不超过几分钟的普通记录" Margin="0,8" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="2" />
+                                <PasswordBox x:Name="UnlockPasswordBox" materialDesign:HintAssist.Hint="应用解锁密码" Margin="0,8,0,32" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,32">
+                                    <Button Content="保存设置" Click="SaveSettingsButton_Click" Margin="0,0,16,0" />
+                                    <Button Content="启用开机自启" Click="EnableStartupButton_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,16,0" />
+                                    <Button Content="关闭开机自启" Click="DisableStartupButton_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="{DynamicResource SecondaryHueMidBrush}" />
+                                </StackPanel>
+                                <Separator Margin="0,0,0,24" />
+                                <TextBlock Text="开发者信息" Style="{StaticResource MaterialDesignSubtitle2TextBlock}" Opacity="0.7" Margin="0,0,0,8" />
+                                <TextBlock Text="UI 主文件：src/KaoyanGuardian.App/MainWindow.xaml" Opacity="0.6" Margin="0,4" />
+                                <TextBlock Text="全局样式：src/KaoyanGuardian.App/App.xaml" Opacity="0.6" Margin="0,4" />
+                                <TextBlock Text="浏览器扩展目录：browser-extension" Opacity="0.6" Margin="0,4" />
+                            </StackPanel>
+                        </materialDesign:Card>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+.dotnet/
+.dotnet-home/
+.vs/
+.vscode/
+bin/
+obj/
+publish/
+dist/
+*.user
+*.suo
+*.log
+*.db
+*.db-shm
+*.db-wal
