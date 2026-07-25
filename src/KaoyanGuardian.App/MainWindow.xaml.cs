@@ -746,12 +746,32 @@ public partial class MainWindow : Window
         RefreshAll();
     }
 
+    private void AddSubjectButton_Click(object sender, RoutedEventArgs e)
+    {
+        var subject = FocusSubjectBox.Text.Trim();
+        if (string.IsNullOrWhiteSpace(subject))
+        {
+            WpfMessageBox.Show("先在科目输入框里输入科目名。", "无法新增", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        _store.AddSubject(subject);
+        FocusSubjectBox.Text = subject;
+        RefreshAll();
+        WpfMessageBox.Show($"已新增/恢复科目：{subject}", "完成", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
     private void RenameCurrentSubjectMenuItem_Click(object sender, RoutedEventArgs e)
     {
         var oldSubject = FocusSubjectBox.Text.Trim();
         var newSubject = AskText("重命名科目", oldSubject);
         if (string.IsNullOrWhiteSpace(oldSubject) || string.IsNullOrWhiteSpace(newSubject))
         {
+            return;
+        }
+        if (!_store.SubjectExists(oldSubject))
+        {
+            WpfMessageBox.Show("当前科目不在科目列表中。请先新增科目，或选择已有科目后再重命名。", "无法重命名", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         if (!string.Equals(oldSubject, newSubject, StringComparison.OrdinalIgnoreCase) && _store.SubjectExists(newSubject))
@@ -763,6 +783,7 @@ public partial class MainWindow : Window
         _store.RenameSubject(oldSubject, newSubject);
         FocusSubjectBox.Text = newSubject;
         RefreshAll();
+        WpfMessageBox.Show($"已将“{oldSubject}”重命名为“{newSubject}”。", "完成", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void DeleteCurrentSubjectMenuItem_Click(object sender, RoutedEventArgs e)
@@ -772,10 +793,21 @@ public partial class MainWindow : Window
         {
             return;
         }
+        if (string.Equals(subject, "通用", StringComparison.OrdinalIgnoreCase))
+        {
+            WpfMessageBox.Show("“通用”是兜底科目，不能删除。", "无法删除", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (!_store.SubjectExists(subject))
+        {
+            WpfMessageBox.Show("当前科目不在科目列表中。", "无法删除", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
 
         _store.DeleteSubject(subject);
         FocusSubjectBox.Text = "通用";
         RefreshAll();
+        WpfMessageBox.Show($"已删除科目：{subject}。已有记录已归到“通用”。", "完成", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private static string NormalizeTimelineMinVisible(string text)

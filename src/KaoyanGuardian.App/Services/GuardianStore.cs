@@ -189,6 +189,12 @@ WHERE Pattern = '' OR TargetKind = '';
         return Convert.ToInt32(command.ExecuteScalar()) > 0;
     }
 
+    public void AddSubject(string subject)
+    {
+        using var connection = Open();
+        ActivateSubject(connection, subject);
+    }
+
     public void RenameSubject(string oldSubject, string newSubject)
     {
         if (string.IsNullOrWhiteSpace(oldSubject) || string.IsNullOrWhiteSpace(newSubject))

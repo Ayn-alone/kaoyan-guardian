@@ -116,6 +116,7 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -136,6 +137,11 @@
                                         <ComboBoxItem Content="正向计时" />
                                     </ComboBox>
                                     <TextBox x:Name="FocusMinutesBox" materialDesign:HintAssist.Hint="分钟" Width="76" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="25" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="新增科目" Click="AddSubjectButton_Click" Width="76" Height="28" Padding="4,0" FontSize="12" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,8,0" />
+                                    <Button Content="重命名" Click="RenameCurrentSubjectMenuItem_Click" Width="68" Height="28" Padding="4,0" FontSize="12" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,8,0" />
+                                    <Button Content="删除科目" Click="DeleteCurrentSubjectMenuItem_Click" Width="76" Height="28" Padding="4,0" FontSize="12" Style="{StaticResource MaterialDesignFlatButton}" Foreground="{DynamicResource SecondaryHueMidBrush}" />
                                 </StackPanel>
                             </Grid>
                             <UniformGrid Columns="2" Rows="1">
